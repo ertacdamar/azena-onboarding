@@ -373,6 +373,142 @@
     @media (max-width: 480px) {
       .features-grid { grid-template-columns: 1fr; }
     }
+
+    /* ── PRICING ── */
+    .pricing { padding: 80px 24px; }
+    .pricing-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .toggle-label { font-size: 14px; color: var(--text-secondary); }
+    .toggle-track {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      border: none;
+      flex-shrink: 0;
+    }
+    .toggle-track.active { background: var(--grad-primary); }
+    .toggle-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    .toggle-track.active .toggle-thumb { transform: translateX(20px); }
+    .toggle-annual-badge {
+      font-size: 11px;
+      color: var(--accent-green);
+      font-weight: 600;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid rgba(74,222,128,0.2);
+      border-radius: 20px;
+      padding: 2px 8px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: var(--container-content);
+      margin: 0 auto;
+      align-items: start;
+    }
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .plan-card.plan-pro {
+      background: var(--grad-card-pro);
+      border-color: var(--border-pro);
+      position: relative;
+      box-shadow: 0 0 40px rgba(124,58,237,0.15);
+    }
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--grad-primary);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 10px;
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .plan-name {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .plan-card.plan-pro .plan-name { color: var(--accent-purple); }
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .plan-price {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -1px;
+      transition: opacity 0.2s;
+    }
+    .plan-period { font-size: 13px; color: rgba(255,255,255,0.35); }
+    .plan-desc { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 22px; line-height: 1.5; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .plan-features li { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .plan-features .check { color: var(--accent-green); font-size: 14px; flex-shrink: 0; }
+    .plan-features .cross { color: rgba(255,255,255,0.2); font-size: 14px; flex-shrink: 0; }
+    .plan-features .feat-text { color: rgba(255,255,255,0.65); }
+    .plan-features .feat-text.inactive { color: var(--text-muted); }
+    .plan-card.plan-pro .plan-features .feat-text { color: rgba(255,255,255,0.82); }
+    .plan-btn {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      border-radius: 24px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+    }
+    .plan-btn-ghost {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+    }
+    .plan-btn-primary {
+      background: var(--grad-primary);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+    }
+
+    @media (max-width: 768px) {
+      .pricing { padding: 48px 24px; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .plan-card.plan-pro { margin-top: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -468,6 +604,88 @@
     </div>
   </section>
 
+  <section class="pricing" id="preise">
+    <div class="section-header container">
+      <span class="section-label">Preise</span>
+      <h2 class="section-title">Der richtige Plan<br>für jede Situation.</h2>
+      <p class="section-sub">Monatlich kündbar. Keine versteckten Kosten. Jederzeit upgraden.</p>
+    </div>
+
+    <div class="pricing-toggle">
+      <span class="toggle-label">Monatlich</span>
+      <button class="toggle-track" id="billingToggle" aria-label="Jährliche Abrechnung">
+        <div class="toggle-thumb"></div>
+      </button>
+      <span class="toggle-label">Jährlich</span>
+      <span class="toggle-annual-badge">2 Monate gratis</span>
+    </div>
+
+    <div class="pricing-grid container">
+
+      <!-- Basic -->
+      <div class="plan-card">
+        <div class="plan-name">Basic</div>
+        <div class="plan-price-row">
+          <span class="plan-price" data-monthly="49" data-annual="41">€49</span>
+          <span class="plan-period">/Monat</span>
+        </div>
+        <p class="plan-desc">Für Einzelpersonen &amp; gelegentliche Nutzung.</p>
+        <div class="divider"></div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span><span class="feat-text">2 Gutachten pro Jahr</span></li>
+          <li><span class="check">✓</span><span class="feat-text">Digitale Schadensakte</span></li>
+          <li><span class="check">✓</span><span class="feat-text">E-Mail-Support</span></li>
+          <li><span class="cross">✗</span><span class="feat-text inactive">Express-Bearbeitung</span></li>
+          <li><span class="cross">✗</span><span class="feat-text inactive">Rechtshilfe-Erstberatung</span></li>
+          <li><span class="cross">✗</span><span class="feat-text inactive">24/7 Notfall-Hotline</span></li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-ghost">Basic wählen</a>
+      </div>
+
+      <!-- Pro -->
+      <div class="plan-card plan-pro">
+        <div class="plan-badge">⭐ Beliebteste Wahl</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price-row">
+          <span class="plan-price" data-monthly="89" data-annual="74">€89</span>
+          <span class="plan-period">/Monat</span>
+        </div>
+        <p class="plan-desc">Für aktive Fahrer &amp; Flottenbesitzer.</p>
+        <div class="divider"></div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span><span class="feat-text">6 Gutachten pro Jahr</span></li>
+          <li><span class="check">✓</span><span class="feat-text">Digitale Schadensakte</span></li>
+          <li><span class="check">✓</span><span class="feat-text">Prioritäts-Support</span></li>
+          <li><span class="check">✓</span><span class="feat-text">Express-Bearbeitung (48h)</span></li>
+          <li><span class="check">✓</span><span class="feat-text">Rechtshilfe-Erstberatung</span></li>
+          <li><span class="cross">✗</span><span class="feat-text inactive">24/7 Notfall-Hotline</span></li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-primary">Pro wählen →</a>
+      </div>
+
+      <!-- Ultimate -->
+      <div class="plan-card">
+        <div class="plan-name">Ultimate</div>
+        <div class="plan-price-row">
+          <span class="plan-price" data-monthly="139" data-annual="116">€139</span>
+          <span class="plan-period">/Monat</span>
+        </div>
+        <p class="plan-desc">Für Gewerbetreibende &amp; maximalen Schutz.</p>
+        <div class="divider"></div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span><span class="feat-text">Unbegrenzte Gutachten</span></li>
+          <li><span class="check">✓</span><span class="feat-text">Digitale Schadensakte</span></li>
+          <li><span class="check">✓</span><span class="feat-text">Dedizierter Account-Manager</span></li>
+          <li><span class="check">✓</span><span class="feat-text">Express-Bearbeitung (24h)</span></li>
+          <li><span class="check">✓</span><span class="feat-text">Rechtshilfe-Erstberatung</span></li>
+          <li><span class="check">✓</span><span class="feat-text">24/7 Notfall-Hotline</span></li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-ghost">Ultimate wählen</a>
+      </div>
+
+    </div>
+  </section>
+
   <script>
     const hamburger = document.getElementById('hamburger');
     const navLinks  = document.getElementById('navLinks');
@@ -479,6 +697,17 @@
       a.addEventListener('click', () => {
         hamburger.classList.remove('open');
         navLinks.classList.remove('mobile-open');
+      });
+    });
+
+    const billingToggle = document.getElementById('billingToggle');
+    let isAnnual = false;
+    billingToggle.addEventListener('click', () => {
+      isAnnual = !isAnnual;
+      billingToggle.classList.toggle('active', isAnnual);
+      document.querySelectorAll('.plan-price').forEach(el => {
+        const val = isAnnual ? el.dataset.annual : el.dataset.monthly;
+        el.textContent = '€' + val;
       });
     });
   </script>
