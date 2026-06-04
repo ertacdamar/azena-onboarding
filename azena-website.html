@@ -509,6 +509,66 @@
       .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
       .plan-card.plan-pro { margin-top: 16px; }
     }
+
+    /* ── FAQ ── */
+    .faq { padding: 80px 24px; background: #0d0d14; }
+    .faq-list {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open { border-color: rgba(124,58,237,0.35); }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: left;
+      gap: 12px;
+    }
+    .faq-item:not(.open) .faq-question { color: rgba(255,255,255,0.7); }
+    .faq-icon {
+      font-size: 20px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.3);
+      flex-shrink: 0;
+      transition: transform 0.25s;
+      line-height: 1;
+    }
+    .faq-item.open .faq-icon {
+      color: var(--accent-purple);
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-answer-inner {
+      padding: 0 22px 18px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 768px) { .faq { padding: 48px 24px; } }
   </style>
 </head>
 <body>
@@ -686,6 +746,67 @@
     </div>
   </section>
 
+  <section class="faq" id="faq">
+    <div class="section-header container">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Häufige Fragen.</h2>
+      <p class="section-sub">Alles, was Sie über Ihr Azena-Abo wissen müssen.</p>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Wie schnell bekomme ich mein Gutachten?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Im Basic-Plan erhalten Sie Ihr Gutachten innerhalb von 5 Werktagen. Mit dem Pro-Plan verkürzt sich die Bearbeitungszeit auf 48 Stunden, im Ultimate-Plan auf 24 Stunden.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Kann ich meinen Plan jederzeit wechseln?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Ja, Sie können jederzeit auf einen höheren Plan upgraden – die Änderung wird sofort wirksam. Ein Downgrade ist zum nächsten Abrechnungszeitraum möglich.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Sind die Gutachter wirklich unabhängig?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Alle Azena-Gutachter sind öffentlich bestellte und vereidigte Kfz-Sachverständige. Sie arbeiten vollständig unabhängig von Versicherungen und Werkstätten.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Was passiert, wenn ich mehr Gutachten brauche?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Sie können jederzeit auf den Ultimate-Plan mit unbegrenzten Gutachten upgraden oder einzelne zusätzliche Gutachten als Einzel-Leistung hinzubuchen.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Wie kündige ich mein Abo?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Die Kündigung ist jederzeit zum Monatsende möglich – direkt in Ihrem Online-Konto oder per E-Mail an support@azena.de. Keine Mindestlaufzeit.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <script>
     const hamburger = document.getElementById('hamburger');
     const navLinks  = document.getElementById('navLinks');
@@ -708,6 +829,23 @@
       document.querySelectorAll('.plan-price').forEach(el => {
         const val = isAnnual ? el.dataset.annual : el.dataset.monthly;
         el.textContent = '€' + val;
+      });
+    });
+
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item   = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+        // Alle anderen schließen
+        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-answer').style.maxHeight = null;
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
       });
     });
   </script>
