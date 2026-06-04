@@ -322,6 +322,57 @@
       .hero-title { font-size: 32px; }
       .hero-ctas { flex-direction: column; align-items: center; }
     }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 80px 24px;
+      background: #0d0d14;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: var(--container-content);
+      margin: 0 auto;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+      padding: 24px 22px;
+      transition: border-color 0.2s;
+    }
+    .feature-card:hover { border-color: rgba(124,58,237,0.3); }
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(59,130,246,0.2));
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .feature-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .feature-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .features { padding: 48px 24px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -373,6 +424,46 @@
         <div class="trust-item"><span class="trust-dot"></span>TÜV-gelistete Gutachter</div>
         <div class="trust-item"><span class="trust-dot"></span>DSGVO-konform</div>
         <div class="trust-item"><span class="trust-dot"></span>Kündigung jederzeit</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="funktionen">
+    <div class="section-header container">
+      <span class="section-label">Leistungen</span>
+      <h2 class="section-title">Alles im Griff –<br>von Anfang bis Ende.</h2>
+      <p class="section-sub">Ihr Azena-Abo deckt jeden Schritt ab – vom ersten Anruf bis zur abgeschlossenen Schadensakte.</p>
+    </div>
+    <div class="features-grid container">
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <div class="feature-title">Digitale Schadensakte</div>
+        <p class="feature-desc">Alle Dokumente, Fotos und Gutachten zentral und sicher in Ihrer persönlichen Cloud-Akte.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Express-Bearbeitung</div>
+        <p class="feature-desc">Priorisierte Bearbeitung Ihres Gutachtens – Ergebnis in unter 48 Stunden.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚖️</div>
+        <div class="feature-title">Rechtshilfe-Erstberatung</div>
+        <p class="feature-desc">Kostenlose Erstberatung durch Kfz-Rechtsexperten – direkt in Ihrem Abo enthalten.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-title">Zertifizierte Gutachter</div>
+        <p class="feature-desc">Unabhängige, TÜV-gelistete Kfz-Sachverständige in Ihrer Region.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚗</div>
+        <div class="feature-title">Vor-Ort-Besichtigung</div>
+        <p class="feature-desc">Der Gutachter kommt zu Ihnen – ob Werkstatt, Zuhause oder Unfallort.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📞</div>
+        <div class="feature-title">24/7 Notfall-Hotline</div>
+        <p class="feature-desc">Rund um die Uhr erreichbar – auch nachts und am Wochenende bei akutem Schaden.</p>
       </div>
     </div>
   </section>
