@@ -23,6 +23,7 @@
       --accent-green:   #4ade80;
       --accent-purple:  #a78bfa;
       --glow-hero:      rgba(124,58,237,0.28);
+      --shadow-primary: 0 6px 28px rgba(124,58,237,0.4);
       --container-content: 860px;
       --container-nav:     1100px;
     }
@@ -81,8 +82,9 @@
       font-weight: 600;
       color: #fff;
       cursor: pointer;
-      box-shadow: 0 6px 28px rgba(124,58,237,0.4);
+      box-shadow: var(--shadow-primary);
       text-decoration: none;
+      transition: filter 0.15s, transform 0.1s;
     }
     .btn-ghost {
       display: inline-flex;
@@ -97,6 +99,14 @@
       color: rgba(255,255,255,0.75);
       cursor: pointer;
       text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); }
+    .btn-primary:focus-visible, .btn-ghost:focus-visible {
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 3px;
     }
     .divider { height: 1px; background: var(--border-default); margin: 22px 0; }
   </style>
