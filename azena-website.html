@@ -28,6 +28,7 @@
       --border-badge:   rgba(124,58,237,0.28);
       --container-content: 860px;
       --container-nav:     1100px;
+      --bg-section:     #0d0d14;
     }
 
     html { scroll-behavior: smooth; }
@@ -326,7 +327,7 @@
     /* ── FEATURES ── */
     .features {
       padding: 80px 24px;
-      background: #0d0d14;
+      background: var(--bg-section);
     }
     .features-grid {
       display: grid;
@@ -364,6 +365,11 @@
       font-size: 13px;
       color: rgba(255,255,255,0.4);
       line-height: 1.6;
+    }
+
+    @media (max-width: 1024px) {
+      .features-grid { gap: 12px; }
+      .pricing-grid { gap: 12px; }
     }
 
     @media (max-width: 768px) {
@@ -511,7 +517,7 @@
     }
 
     /* ── FAQ ── */
-    .faq { padding: 80px 24px; background: #0d0d14; }
+    .faq { padding: 80px 24px; background: var(--bg-section); }
     .faq-list {
       max-width: 680px;
       margin: 0 auto;
@@ -654,7 +660,7 @@
       <div class="nav-actions">
         <a href="#" class="nav-signin">Anmelden</a>
         <a href="#preise" class="nav-cta">Jetzt starten</a>
-        <button class="nav-hamburger" id="hamburger" aria-label="Menü öffnen">
+        <button class="nav-hamburger" id="hamburger" aria-label="Menü">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -736,7 +742,7 @@
 
     <div class="pricing-toggle">
       <span class="toggle-label">Monatlich</span>
-      <button class="toggle-track" id="billingToggle" aria-label="Jährliche Abrechnung">
+      <button class="toggle-track" id="billingToggle" aria-label="Jährliche Abrechnung" aria-pressed="false">
         <div class="toggle-thumb"></div>
       </button>
       <span class="toggle-label">Jährlich</span>
@@ -919,6 +925,7 @@
     const navLinks  = document.getElementById('navLinks');
     hamburger.addEventListener('click', () => {
       hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', hamburger.classList.contains('open'));
       navLinks.classList.toggle('mobile-open');
     });
     navLinks.querySelectorAll('a').forEach(a => {
@@ -933,6 +940,7 @@
     billingToggle.addEventListener('click', () => {
       isAnnual = !isAnnual;
       billingToggle.classList.toggle('active', isAnnual);
+      billingToggle.setAttribute('aria-pressed', isAnnual);
       document.querySelectorAll('.plan-price').forEach(el => {
         const val = isAnnual ? el.dataset.annual : el.dataset.monthly;
         el.textContent = '€' + val;
